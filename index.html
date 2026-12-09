@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10131d"><title>Mafia Online</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#191e2b;--line:#2b3345;--gold:#e8bd69;--muted:#a4adbf;--text:#f4f5f8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25283a 0,#10131d 58%);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:28px 18px 36px}.brand{text-align:center;padding:24px 12px 28px}.crest{font-size:46px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:800;margin-top:8px}.brand h1{font-size:34px;letter-spacing:2px;margin:7px 0 4px}.sub,.muted{color:var(--muted);font-size:13px}
+.profile,.panel{background:linear-gradient(145deg,#202637,#171c28);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px}.profile{display:flex;align-items:center;gap:13px}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#343047;font-size:23px}.profile small{color:var(--muted)}.profile strong{display:block}.id{margin-left:auto;text-align:right;font-size:11px;color:var(--muted)}
+.section-title{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:800;margin:22px 3px 11px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.action{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:19px 12px;border-radius:16px;text-align:left;min-height:112px;font:inherit}.action .ico{font-size:25px;display:block;margin-bottom:9px}.action b{display:block}.action small{color:var(--muted);font-size:12px}
+button.primary{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(90deg,#d7a84f,#f0cf83);color:#17130d;font-weight:800;font-size:15px;margin-top:12px}input{width:100%;background:#101521;border:1px solid var(--line);color:var(--text);padding:13px;border-radius:11px;font:inherit;margin-top:8px}.hidden{display:none!important}.notice{font-size:12px;line-height:1.5;color:var(--muted);text-align:center;margin:18px 8px}.room-code{font-size:28px;letter-spacing:5px;color:var(--gold);text-align:center;font-weight:800;padding:12px}
+</style></head><body><main>
+<header class="brand"><div class="crest">♟️</div><div class="eyebrow">TELEGRAM MULTIPLAYER</div><h1>MAFIA ONLINE</h1><div class="sub">Ishon. Shubhalan. G‘alaba qozon.</div></header>
+<section class="profile"><div class="avatar">👤</div><div><strong id="playerName">Mehmon o‘yinchi</strong><small>O‘yinchi profili</small></div><div class="id">PLAYER ID<br><b id="playerId">—</b></div></section>
+<div class="section-title">O‘YINNI BOSHLASH</div><section class="actions">
+<button class="action" id="createBtn"><span class="ico">🏛️</span><b>Xona yaratish</b><small>Do‘stlaringizni taklif qiling</small></button>
+<button class="action" id="joinBtn"><span class="ico">🔑</span><b>Xonaga kirish</b><small>Kod orqali qo‘shiling</small></button>
+</section>
+<section class="panel hidden" id="roomPanel"><b id="panelTitle">Xona</b><div class="room-code" id="roomCode"></div><div class="muted" id="roomHint" style="text-align:center"></div><button class="primary" id="copyBtn">Kodni nusxalash</button></section>
+<section class="panel hidden" id="joinPanel"><b>Xona kodini kiriting</b><input id="codeInput" maxlength="6" inputmode="numeric" placeholder="6 xonali kod"><button class="primary" id="enterBtn">Davom etish</button></section>
+<p class="notice">Bu birinchi sinov ko‘rinishi. Haqiqiy ko‘p o‘yinchili xonalar, chat va o‘yin jarayoni server ulangandan keyin ishlaydi.</p>
+</main><script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u){document.getElementById('playerName').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'O‘yinchi';document.getElementById('playerId').textContent=String(u.id).slice(-6)}}
+const $=id=>document.getElementById(id),panel=$('roomPanel'),join=$('joinPanel');
+function showRoom(code,title,hint){join.classList.add('hidden');panel.classList.remove('hidden');$('panelTitle').textContent=title;$('roomCode').textContent=code;$('roomHint').textContent=hint}
+$('createBtn').onclick=()=>showRoom(String(Math.floor(100000+Math.random()*900000)),'Xona yaratildi','Bu hozircha sinov kodi. Haqiqiy xona server bilan ulanadi.');
+$('joinBtn').onclick=()=>{panel.classList.add('hidden');join.classList.remove('hidden')};
+$('enterBtn').onclick=()=>{const c=$('codeInput').value.trim();if(!/^\d{6}$/.test(c)){tg?.showAlert?.('6 xonali kod kiriting');return}showRoom(c,'Kiritilgan xona kodi','Sinov rejimi: xona hali serverga ulanmagan.')};
+$('copyBtn').onclick=()=>{const c=$('roomCode').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(c).then(()=>tg?.showAlert?.('Kod nusxalandi')).catch(()=>tg?.showAlert?.(c));else tg?.showAlert?.(c)};
+</script></body></html>
